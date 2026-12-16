@@ -34,7 +34,7 @@ final class RideReminder: NSObject, UNUserNotificationCenterDelegate {
 
         let content = UNMutableNotificationContent()
         content.title = "1시간까지 10분 남았어요"
-        content.body = Self.body(for: session.startStation.bikeOperator)
+        content.body = Self.body
         content.sound = .default
 
         let request = UNNotificationRequest(
@@ -59,15 +59,9 @@ final class RideReminder: NSObject, UNUserNotificationCenterDelegate {
         logger.info("10분 전 알림 취소")
     }
 
-    /// 따릉이는 1시간마다 반납 후 다시 빌리면 추가요금이 없다(서울시 공식). 타슈는 재대여 규칙을 확인하기 전이라 반납 안내만 한다.
-    private static func body(for bikeOperator: BikeOperator) -> String {
-        switch bikeOperator {
-        case .ttareungyi:
-            "근처 정류장에서 반납하거나 다시 빌리면 추가요금이 없어요."
-        case .tashu:
-            "1시간이 지나면 추가요금이 붙어요. 가까운 정류장에 반납해 주세요."
-        }
-    }
+    /// 따릉이(서울시 공식), 타슈(bikeweb.tashu.or.kr 이용요금 안내) 모두 1시간 안에 반납하고 다시 빌리면 추가요금이 없다.
+    /// 운영사가 늘어 규칙이 달라지면 운영사별로 나눈다.
+    static let body = "근처 정류장에서 반납하거나 다시 빌리면 추가요금이 없어요."
 
     private func requestAuthorizationIfNeeded() async -> Bool {
         let settings = await center.notificationSettings()

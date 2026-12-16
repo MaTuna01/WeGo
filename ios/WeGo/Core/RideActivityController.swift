@@ -16,7 +16,7 @@ final class RideActivityController {
         let attributes = RideActivityAttributes(
             stationName: session.startStation.name,
             operatorName: session.startStation.bikeOperator.displayName,
-            passTitle: session.pass.title,
+            passTitle: session.pass.title(for: session.startStation.bikeOperator),
             startedAt: session.startedAt,
             passEndsAt: session.passEndsAt
         )

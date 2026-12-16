@@ -142,6 +142,14 @@ enum TimePass: Hashable {
         case .twoHours: "2시간권"
         }
     }
+
+    /// 운영사에 맞춘 이름. 타슈는 시간권 없이 기본 1시간 무료라 "기본 1시간"으로 부른다(잠금화면 Live Activity).
+    func title(for bikeOperator: BikeOperator) -> String {
+        switch bikeOperator {
+        case .ttareungyi: title
+        case .tashu: "기본 \(Int(duration / 3600))시간"
+        }
+    }
 }
 
 enum MainTab: CaseIterable, Hashable {
