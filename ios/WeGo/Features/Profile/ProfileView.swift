@@ -3,7 +3,7 @@ import SwiftUI
 
 /// 마이페이지(MY 탭, Figma 337:1064).
 /// 1.1은 로그인이 없어 상단은 이름 없는 인사만 두고, 알림, 설정, 메뉴 줄(저장 / 즐겨찾기 / 내 리뷰 / 내 댓글)은 숨긴다.
-/// 아래는 기기에 저장된 주행 기록으로 이용 내역을 보여 준다. 공지사항은 웹 페이지가 생기면(1.2) 넣는다.
+/// 아래는 기기에 저장된 주행 기록으로 이용 내역을 보여 준다. 맨 아래는 공지사항(웹) | 약관 및 정책 링크.
 struct ProfileView: View {
     @Environment(\.tabBarHeight) private var tabBarHeight
 
@@ -87,19 +87,35 @@ struct ProfileView: View {
         }
     }
 
-    /// 아래 링크. 디자인은 공지사항 | 약관 및 정책이지만 공지사항은 1.2에 넣는다.
+    /// 아래 링크: 공지사항 | 약관 및 정책. 공지사항은 웹 페이지(AppLinks.notice)를 Safari로 연다.
     private var footer: some View {
-        NavigationLink {
-            PolicyView()
-        } label: {
-            Text("약관 및 정책")
-                .wegoFont(.regular, 15, tracking: -0.3)
-                .foregroundStyle(WeGoColor.textBody)
-                .frame(maxWidth: .infinity)
-                .frame(height: 44)
-                .contentShape(Rectangle())
+        HStack(spacing: 0) {
+            Link(destination: AppLinks.notice) {
+                footerLabel("공지사항")
+            }
+            .accessibilityHint("Safari에서 열려요")
+
+            Rectangle()
+                .fill(WeGoColor.gray300)
+                .frame(width: 1, height: 12)
+                .accessibilityHidden(true)
+
+            NavigationLink {
+                PolicyView()
+            } label: {
+                footerLabel("약관 및 정책")
+            }
         }
         .buttonStyle(.plain)
+    }
+
+    private func footerLabel(_ title: String) -> some View {
+        Text(title)
+            .wegoFont(.regular, 15, tracking: -0.3)
+            .foregroundStyle(WeGoColor.textBody)
+            .frame(maxWidth: .infinity)
+            .frame(height: 44)
+            .contentShape(Rectangle())
     }
 }
 
