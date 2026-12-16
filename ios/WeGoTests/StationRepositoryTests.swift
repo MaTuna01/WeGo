@@ -37,6 +37,8 @@ struct StationRepositoryTests {
         let repo = StationRepository(client: nil, cacheDirectory: directory, bundledData: data)
         #expect(!repo.stations.isEmpty)
         #expect(repo.stations.allSatisfy { $0.availableBikes == nil })
+        // 지원하는 운영사마다 정류장이 들어 있어야 함(목록을 갈 때 한 운영사가 빠지는 것 방지)
+        #expect(Set(repo.stations.map(\.bikeOperator)) == Set(BikeOperator.available))
     }
 
     @Test func 서버_주소가_없으면_서버를_부르지_않는다() async {

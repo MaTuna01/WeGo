@@ -9,7 +9,7 @@ enum RentalAppLauncher {
     static func appURL(for bikeOperator: BikeOperator) -> URL? {
         switch bikeOperator {
         case .ttareungyi: URL(string: "bikeseoul://")
-        case .tashu: nil // TODO(#47): 타슈 앱 URL 스킴 확인
+        case .tashu: URL(string: "tashubike://") // 2026-11-24 확인(Safari에서 타슈 앱으로 전환됨)
         }
     }
 

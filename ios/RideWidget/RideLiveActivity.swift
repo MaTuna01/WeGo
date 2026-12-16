@@ -115,15 +115,17 @@ private struct LockScreenView: View {
 
 // MARK: - 공통 조각
 
-/// "남은 시간 32:10" / 시간권이 끝나면 "시간권 초과 03:12"
+/// "남은 시간 32:10" / 기준 시간이 끝나면 "1시간 초과 03:12"
+/// 타슈는 시간권이 없어 "시간권 초과" 대신 운영사 구분 없는 "N시간 초과"로 쓴다.
 private struct PassRemainingView: View {
     let context: ActivityViewContext<RideActivityAttributes>
     let size: CGFloat
 
     var body: some View {
         let isOver = context.isStale
+        let passHours = Int((context.attributes.passEndsAt.timeIntervalSince(context.attributes.startedAt) / 3600).rounded())
         VStack(alignment: .leading, spacing: 0) {
-            Text(isOver ? "시간권 초과" : "남은 시간")
+            Text(isOver ? "\(passHours)시간 초과" : "남은 시간")
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(isOver ? RideColor.overtime : .secondary)
             PassTimerText(context: context)

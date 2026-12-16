@@ -12,9 +12,9 @@ enum BikeOperator: String, CaseIterable, Hashable {
         }
     }
 
-    /// 1.0에서 지원하는 운영사. 서버가 따릉이만 내려주므로 타슈 필터를 보여주면 빈 지도가 된다.
+    /// 앱에서 지원하는 운영사. 1.2부터 서버가 타슈(대전)도 내려줘서 둘 다 켠다.
     /// 운영사가 하나뿐이면 홈의 운영사 필터 칩을 숨긴다(MapTopBar).
-    static let available: [BikeOperator] = [.ttareungyi]
+    static let available: [BikeOperator] = [.ttareungyi, .tashu]
 }
 
 /// 공유자전거 정류장. 서버의 공통 Station 모델(운영사별 어댑터로 변환된 값)에 대응한다.
@@ -140,6 +140,14 @@ enum TimePass: Hashable {
         switch self {
         case .oneHour: "1시간권"
         case .twoHours: "2시간권"
+        }
+    }
+
+    /// 운영사에 맞춘 이름. 타슈는 시간권 없이 기본 1시간 무료라 "기본 1시간"으로 부른다(잠금화면 Live Activity).
+    func title(for bikeOperator: BikeOperator) -> String {
+        switch bikeOperator {
+        case .ttareungyi: title
+        case .tashu: "기본 \(Int(duration / 3600))시간"
         }
     }
 }

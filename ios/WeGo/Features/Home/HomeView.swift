@@ -349,7 +349,7 @@ struct HomeView: View {
     }
 
     private func departMessage(for station: Station) -> String {
-        let base = "\(station.bikeOperator.displayName) 앱에서 대여했다면 출발을 눌러 주세요. 1시간권 기준으로 타이머가 시작돼요."
+        let base = "\(station.bikeOperator.displayName) 앱에서 대여했다면 출발을 눌러 주세요. 1시간 기준으로 타이머가 시작돼요."
         guard let course = appState.plannedCourse, course.startStationID == station.id else { return base }
         return base + "\n'\(course.title)' 코스로 안내해요."
     }

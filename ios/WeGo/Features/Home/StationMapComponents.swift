@@ -130,7 +130,7 @@ struct MapZoomHint: View {
 
 /// 지도 상단: 검색바 자리(선택한 정류장 이름) + 내 위치 버튼 + 운영사 필터 칩
 /// 와이어프레임의 칩 3개는 내용이 비어 있어 운영사 필터(전체/따릉이/타슈)로 채웠다.
-/// 지원 운영사가 하나뿐인 1.0에서는 칩이 의미가 없어 숨긴다(BikeOperator.available).
+/// 지원 운영사가 하나뿐이면 칩이 의미가 없어 숨긴다(BikeOperator.available, 1.2부터 따릉이와 타슈).
 struct MapTopBar: View {
     let title: String?
     @Binding var operatorFilter: BikeOperator?
